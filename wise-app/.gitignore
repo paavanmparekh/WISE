@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+server.log
+server.err
+data/experiments/*.json
+.qa-deps/
+qa-artifacts/
+data/semantic_assets/
+data/evaluation_assets/

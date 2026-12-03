@@ -1,0 +1,4 @@
+# Installed and validated with the existing WISE torch/Transformers environment.
+# Encoder inference uses the existing Transformers runtime and pinned MPNet
+# weights with masked mean pooling; no datasets/Parquet dependency is needed.
+nltk==3.10.4

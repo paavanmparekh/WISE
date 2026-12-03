@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Configure, generate, and evaluate text watermarks with WISE." />
+    <title>WISE — Experiments</title>
+    <link rel="stylesheet" href="styles.css?v=wise-reading-15" />
+    <link rel="stylesheet" href="theme.css?v=wise-brand-19" />
+  </head>
+  <body class="home-mode">
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" id="homeButton" type="button" aria-label="Go to experiments">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M7 11.5c3.2 0 3.2 4.2 6.4 4.2s3.2-4.2 6.4-4.2 3.2 4.2 6.4 4.2 3.2-4.2 6.4-4.2" />
+              <path d="M9.5 19.5c2.6 0 2.6 3.6 5.2 3.6s2.6-3.6 5.2-3.6 2.6 3.6 5.2 3.6 2.6-3.6 5.2-3.6" />
+              <path d="M13 27.3c1.7 0 1.7 2.4 3.4 2.4s1.7-2.4 3.4-2.4 1.7 2.4 3.4 2.4 1.7-2.4 3.4-2.4" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>WISE</strong><span class="brand-full-name"><span>Watermark Interpretation</span> <span>and Selection Environment</span></span></span>
+        </button>
+
+        <div class="account-area">
+          <button class="profile-button" id="profileButton" type="button" aria-label="Open account menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          </button>
+          <div class="account-menu" id="accountMenu" hidden>
+            <span>Workspace</span>
+            <p>Experiments are saved on this device.</p>
+          </div>
+        </div>
+      </header>
+
+      <aside class="sidebar" id="sidebar" aria-label="WISE workflow">
+        <div class="sidebar-context"><span>Experiment</span><strong id="sidebarProjectName">Untitled</strong></div>
+        <button class="collapse-button" id="collapseButton" type="button" aria-label="Collapse navigation" aria-expanded="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+        </button>
+        <nav class="workflow-nav" aria-label="Experiment stages">
+          <ol>
+            <li><button class="stage-button" data-stage="setup" type="button"><span class="step-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg></span><span class="step-copy"><strong>Setup</strong></span><span class="complete-mark"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span></button></li>
+            <li><button class="stage-button" data-stage="configure" type="button"><span class="step-icon"><svg viewBox="0 0 24 24"><path d="M4 7h10m3 0h3M4 17h3m3 0h10M14 4v6M7 14v6"/></svg></span><span class="step-copy"><strong>Configure</strong></span><span class="complete-mark"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span></button></li>
+            <li><button class="stage-button" data-stage="generate" type="button"><span class="step-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v5H5zM5 15h14v5H5zM9 9v6m6-6v6"/></svg></span><span class="step-copy"><strong>Generate</strong></span><span class="complete-mark"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span></button></li>
+            <li><button class="stage-button" data-stage="evaluate" type="button" disabled><span class="step-icon"><svg viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg></span><span class="step-copy"><strong>Evaluate</strong></span><span class="complete-mark"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span></button></li>
+            <li><button class="stage-button" data-stage="compare" type="button" disabled><span class="step-icon"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 8h8m2 8h8"/></svg></span><span class="step-copy"><strong>Compare</strong></span><span class="complete-mark"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span></button></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main class="main-content" id="workspace">
+        <nav class="stage-navigation" id="stageNavigation" aria-label="Pipeline navigation" hidden><button class="secondary-button" id="previousStage" type="button"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span>Experiments</span></button><div><span id="stagePosition"></span><strong id="stageContext"></strong></div><button class="secondary-button" id="nextStage" type="button"><span>Configure</span><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></nav>
+        <section class="stage-page active" id="homePage" data-page="home">
+          <div class="home-heading">
+            <div><h1>Experiments</h1></div>
+            <button class="primary-button" id="newExperiment" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New experiment</button>
+          </div>
+          <section class="experiment-list" id="experimentList" aria-live="polite"></section>
+          <template id="emptyExperimentsTemplate">
+            <div class="empty-home"><h2>No experiments yet</h2><button class="secondary-button" data-create-experiment type="button">New experiment</button></div>
+          </template>
+        </section>
+
+        <section class="stage-page" id="setupPage" data-page="setup" hidden>
+          <div class="page-heading"><h1 id="setupHeading">Create an experiment</h1></div>
+          <form id="setupForm" novalidate>
+            <section class="form-card compact-card">
+              <label class="field" for="experimentName"><span>Name</span><input id="experimentName" name="experimentName" type="text" placeholder="e.g. Continuation watermark study" maxlength="80" required autocomplete="off" aria-describedby="experimentNameHint"/><small class="field-hint" id="experimentNameHint">1–80 characters</small><small class="field-error">Enter a name.</small></label>
+            </section>
+            <section class="form-card setup-card">
+              <div class="section-heading"><div><h2>Generation settings</h2></div></div>
+              <div class="model-row"><span class="model-icon"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v9m8-4.5-8 4.5m-8-4.5 8 4.5"/></svg></span><div class="model-name"><span>Model</span><strong id="modelName">DistilGPT2</strong><small>Runs on this device</small></div></div>
+              <div class="subsection"><h3>Prompt data</h3><div class="field-grid three-columns">
+                <label class="field" for="taskType"><span>Task</span><select id="taskType" name="taskType"><option value="open_ended_continuation">Open-ended text continuation</option><optgroup label="Additional tasks (preview)"><option value="summarization" disabled>Summarization</option><option value="machine_translation" disabled>Machine translation</option><option value="question_answering" disabled>Question answering</option><option value="dialogue" disabled>Dialogue</option></optgroup></select></label>
+                <label class="field" for="promptSource"><span>Prompt set</span><select id="promptSource" name="promptSource" aria-describedby="promptSourceHint"><option value="c4_realnewslike">C4 RealNewsLike · validation</option><option value="custom">Custom prompt file</option><option value="wise_starter">Example prompts · 8 prompts</option></select><small class="field-hint" id="promptSourceHint">C4 RealNewsLike validation set · 499 available prompts</small></label>
+                <label class="field" for="promptCount"><span>Prompts</span><input id="promptCount" name="promptCount" type="number" inputmode="numeric" min="1" max="499" step="1" value="3" aria-describedby="promptCountHint"/><small class="field-hint" id="promptCountHint">1–499 whole prompts</small></label>
+              </div>
+              <label class="file-field hidden" id="fileField" for="promptFile"><input id="promptFile" type="file" accept=".txt,.json,.jsonl"/><span id="fileLabel">Choose a prompt file</span><small>TXT, JSON, or JSONL · 1–499 prompts · maximum 4,000 characters each</small></label></div>
+              <div class="subsection"><h3>Generation parameters</h3><div class="field-grid five-columns">
+                <label class="field" for="maxTokens"><span>Response tokens</span><input id="maxTokens" name="maxTokens" type="number" inputmode="numeric" min="1" max="512" step="1" value="100" aria-describedby="maxTokensHint"/><small class="field-hint" id="maxTokensHint">1–512 whole tokens per response</small></label>
+                <label class="field" for="temperature"><span>Temperature</span><input id="temperature" name="temperature" type="number" inputmode="decimal" min="0.1" max="2" step="0.1" value="0.8" aria-describedby="temperatureHint"/><small class="field-hint" id="temperatureHint">0.1–2.0 · steps of 0.1</small></label>
+                <label class="field" for="topP"><span>Top-p</span><input id="topP" name="topP" type="number" inputmode="decimal" min="0.1" max="1" step="0.05" value="0.95" aria-describedby="topPHint"/><small class="field-hint" id="topPHint">0.10–1.00 · steps of 0.05</small></label>
+                <label class="field" for="topK"><span>Top-k</span><input id="topK" name="topK" type="number" inputmode="numeric" min="1" max="500" step="1" value="50" aria-describedby="topKHint"/><small class="field-hint" id="topKHint">1–500 whole tokens</small></label>
+                <label class="field" for="randomSeed"><span>Random seed</span><input id="randomSeed" name="randomSeed" type="number" inputmode="numeric" min="0" max="2147483647" step="1" value="42" aria-describedby="randomSeedHint"/><small class="field-hint" id="randomSeedHint">0–2,147,483,647 · helps reproduce text sampling</small></label>
+              </div></div>
+            </section>
+            <div class="form-footer"><button class="text-button" data-go-home type="button">Cancel</button><span class="save-state" id="setupSaveState" aria-live="polite"></span><button class="primary-button" type="submit">Save setup <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          </form>
+        </section>
+
+        <section class="stage-page" id="configurePage" data-page="configure" hidden>
+          <div class="page-heading configure-heading"><h1>Watermark settings</h1></div>
+          <section class="scheme-section" aria-labelledby="schemeHeading"><div class="scheme-section-heading"><h2 id="schemeHeading">Watermark schemes</h2><small id="configuredSchemeCount">0 configured</small></div><div class="scheme-grid">
+            <button class="scheme-card selected" data-scheme="KGW" type="button" aria-pressed="true"><span class="scheme-symbol kgw-symbol"><i></i><i></i><i></i></span><span><strong>KGW</strong><small>Green-list logit bias</small></span></button>
+            <button class="scheme-card" data-scheme="SYNTHID_TEXT" type="button" aria-pressed="false"><span class="scheme-symbol synth-symbol"><i></i></span><span><strong>SynthID-Text</strong><small>Layered g-value sampling</small></span></button>
+            <button class="scheme-card" data-scheme="SEMSTAMP" type="button" aria-pressed="false"><span class="scheme-symbol sem-symbol"><i></i></span><span><strong>SemStamp</strong><small>Sentence-level semantic watermark</small></span></button>
+          </div></section>
+          <form id="kgwForm" novalidate>
+            <section class="form-card kgw-card">
+              <div class="kgw-header"><div><h2>KGW</h2><p>Favors a secret-key subset of tokens during generation. The detector checks how often those tokens occur.</p></div><a href="https://arxiv.org/abs/2301.10226" target="_blank" rel="noreferrer">View paper <svg viewBox="0 0 24 24"><path d="M14 5h5v5m0-5-8 8M5 8v11h11v-5"/></svg></a></div>
+              <div class="kgw-fields">
+                <div class="config-field" data-control="gamma"><label for="gamma"><strong>Green-list ratio <i>γ</i></strong><small>Fraction of the vocabulary assigned to the green list. Allowed: 0.10–0.90 in steps of 0.05.</small></label><div class="stepper"><button type="button" data-step="down" aria-label="Decrease green-list ratio">−</button><input id="gamma" name="gamma" type="number" min="0.10" max="0.90" step="0.05" value="0.25" required/><button type="button" data-step="up" aria-label="Increase green-list ratio">+</button><b>ratio</b></div><em class="config-error">Use 0.10–0.90 in steps of 0.05.</em></div>
+                <div class="config-field" data-control="delta"><label for="delta"><strong>Logit bias <i>δ</i></strong><small>Bias added to green-list token logits. Allowed: 0.0–10.0 in steps of 0.1.</small></label><div class="stepper"><button type="button" data-step="down" aria-label="Decrease logit bias">−</button><input id="delta" name="delta" type="number" min="0" max="10" step="0.1" value="2.0" required/><button type="button" data-step="up" aria-label="Increase logit bias">+</button><b>logits</b></div><em class="config-error">Use 0.0–10.0 in steps of 0.1.</em></div>
+                <div class="config-field" data-control="zThreshold"><label for="zThreshold"><strong>Detection threshold <i>z</i></strong><small>Minimum score classified as watermarked. Allowed: 0.0–10.0 in steps of 0.1.</small></label><div class="stepper"><button type="button" data-step="down" aria-label="Decrease detection threshold">−</button><input id="zThreshold" name="zThreshold" type="number" min="0" max="10" step="0.1" value="4.0" required/><button type="button" data-step="up" aria-label="Increase detection threshold">+</button><b>z-score</b></div><em class="config-error">Use 0.0–10.0 in steps of 0.1.</em></div>
+                <div class="config-field key-config-field"><label for="hashKey"><strong>Watermark key</strong><small>Secret whole number shared by generator and detector. Allowed: 1–2,147,483,647.</small></label><div class="key-actions"><span class="key-input"><input id="hashKey" name="hashKey" type="password" inputmode="numeric" pattern="[1-9][0-9]*" placeholder="Enter or generate a key" required/><button id="toggleKey" type="button" aria-label="Show watermark key"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button></span><button class="secondary-button" id="generateKey" type="button"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg> Generate</button></div><em class="config-error">Use a positive integer up to 2,147,483,647.</em></div>
+              </div>
+            </section>
+            <div class="form-footer"><span class="save-state" id="configSaveState" aria-live="polite"></span><button class="primary-button" id="saveConfiguration" type="submit" disabled>Save configuration <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+	          </form>
+          <form id="synthidForm" novalidate hidden>
+            <section class="form-card kgw-card">
+              <div class="kgw-header"><div><h2>SynthID-Text</h2><p>Uses several secret keys to mark token-sampling patterns. The detector scores these patterns while excluding repeated contexts.</p></div><a href="https://www.nature.com/articles/s41586-024-08025-4" target="_blank" rel="noreferrer">View paper <svg viewBox="0 0 24 24"><path d="M14 5h5v5m0-5-8 8M5 8v11h11v-5"/></svg></a></div>
+              <div class="kgw-fields synthid-fields">
+                <div class="config-field"><label for="synthNgram"><strong>N-gram length</strong><small>Context window. Allowed: 2–8 whole tokens; reference default: 5.</small></label><input id="synthNgram" name="ngramLength" type="number" inputmode="numeric" min="2" max="8" step="1" value="5" required/><em class="config-error">Use a whole number from 2 to 8.</em></div>
+                <div class="config-field"><label for="synthTableSize"><strong>Sampling-table size</strong><small>Allowed: powers of two from 1,024 to 16,777,216; reference default: 65,536.</small></label><input id="synthTableSize" name="tableSize" type="number" inputmode="numeric" min="1024" max="16777216" step="1" value="65536" required/><em class="config-error">Use an allowed power of two.</em></div>
+                <div class="config-field"><label for="synthTableSeed"><strong>Sampling-table seed</strong><small>Allowed: 0–2,147,483,647 as a whole number; reference default: 0.</small></label><input id="synthTableSeed" name="tableSeed" type="number" inputmode="numeric" min="0" max="2147483647" step="1" value="0" required/><em class="config-error">Use a whole number in the allowed range.</em></div>
+                <div class="config-field"><label for="synthHistory"><strong>Context history</strong><small>Recent contexts remembered to prevent repeated watermarking. Allowed: 1–8,192; reference default: 1,024.</small></label><input id="synthHistory" name="historySize" type="number" inputmode="numeric" min="1" max="8192" step="1" value="1024" required/><em class="config-error">Use a whole number from 1 to 8,192.</em></div>
+                <div class="config-field"><label for="synthThreshold"><strong>Detector threshold <i>z</i></strong><small>Exploratory until calibrated on independent negatives. Allowed: 0.0–10.0 in steps of 0.1.</small></label><input id="synthThreshold" name="detectorThreshold" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="4.0" required/><em class="config-error">Use 0.0–10.0 in steps of 0.1.</em></div>
+                <div class="config-field synthid-keys-field"><label for="synthKeys"><strong>Watermark keys</strong><small>Ordered, unique integers. Allowed: 1–64 keys, each 0–2,147,483,647. The public 30-key profile is prefilled.</small></label><textarea id="synthKeys" name="keys" rows="5" required>654, 400, 836, 123, 340, 443, 597, 160, 57, 29, 590, 639, 13, 715, 468, 990, 966, 226, 324, 585, 118, 504, 421, 521, 129, 669, 732, 225, 90, 960</textarea><em class="config-error">Use 1–64 unique whole-number keys in the allowed range.</em></div>
+              </div>
+              <p class="protocol-note">The prefilled keys are public examples. Use private keys for deployment.</p>
+            </section>
+            <div class="form-footer"><span class="save-state" id="synthidSaveState" aria-live="polite"></span><button class="primary-button" id="saveSynthidConfiguration" type="submit">Save configuration <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          </form>
+          <form id="semstampForm" novalidate hidden>
+            <section class="form-card kgw-card">
+              <div class="kgw-header"><div><h2>SemStamp</h2><p>Watermarks sentence meanings rather than individual tokens. The detector checks the pattern across sentences.</p></div><a href="https://arxiv.org/abs/2310.03991" target="_blank" rel="noreferrer">View paper <svg viewBox="0 0 24 24"><path d="M14 5h5v5m0-5-8 8M5 8v11h11v-5"/></svg></a></div>
+              <div class="kgw-fields synthid-fields">
+                <div class="config-field"><label for="semLsh"><strong>Hash dimensions</strong><small>2–8 whole dimensions. Defines 2ⁿ semantic regions. Reference: 3.</small></label><input id="semLsh" name="lshDim" type="number" min="2" max="8" step="1" value="3" required/></div>
+                <div class="config-field"><label for="semGamma"><strong>Allowed-region ratio</strong><small>0.125–0.875 in steps of 0.125; must select a whole number of regions. Reference: 0.25.</small></label><input id="semGamma" name="gamma" type="number" min="0.125" max="0.875" step="0.125" value="0.25" required/></div>
+                <div class="config-field"><label for="semMargin"><strong>Boundary margin</strong><small>0–0.100 in steps of 0.001. Reference: 0.020.</small></label><input id="semMargin" name="margin" type="number" min="0" max="0.1" step="0.001" value="0.020" required/></div>
+                <div class="config-field"><label for="semTrials"><strong>Maximum attempts per sentence</strong><small>1–100 whole attempts. Higher limits can be slower. Reference: 100.</small></label><input id="semTrials" name="maxTrials" type="number" min="1" max="100" step="1" value="100" required/></div>
+                <div class="config-field"><label for="semThreshold"><strong>Detection threshold <i>z</i></strong><small>0–10 in steps of 0.1. Exploratory default: 2.3 (about 1% one-sided null false-positive rate, not empirically calibrated); detection needs several sentences.</small></label><input id="semThreshold" name="zThreshold" type="number" min="0" max="10" step="0.1" value="2.3" required/></div>
+                <div class="config-field"><label for="semKey"><strong>Watermark key</strong><small>1–2,147,483,647 as a whole number. Reference: 15,485,863.</small></label><input id="semKey" name="hashKey" type="number" min="1" max="2147483647" step="1" value="15485863" required/></div>
+              </div><p class="protocol-note">Short responses may contain too few sentences for detection. WISE uses the SemStamp C4 encoder with CPU sampling; its outputs are not interchangeable with the original CUDA implementation.</p>
+            </section><div class="form-footer"><span></span><span class="save-state" id="semstampSaveState" aria-live="polite">Reference defaults</span><button class="primary-button" id="saveSemstampConfiguration" type="submit">Save configuration <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          </form>
+        </section>
+        <section class="stage-page" id="generatePage" data-page="generate" hidden>
+          <div class="page-heading"><h1>Generate responses</h1></div>
+          <section class="scheme-workspace compact evaluation-watermarks" data-workspace-stage="generate" aria-label="Choose a watermark to generate">
+            <div class="scheme-workspace-heading"><strong>Active watermark</strong><small data-compare-readiness></small></div>
+            <div class="scheme-workspace-list segmented-control" data-scheme-workspace-list role="group" aria-label="Active watermark"></div>
+            <button class="secondary-button" data-add-watermark type="button">Add watermark</button>
+          </section>
+          <p class="inline-error" id="generationError" role="alert" hidden></p>
+          <section class="run-grid" aria-label="Generation jobs">
+            <article class="run-card"><div class="run-card-header"><span class="run-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8m-8 4h5"/></svg></span><span class="status-badge" id="baselineStatus">Not generated</span></div><h2>Baseline responses</h2><p>Without watermarking.</p><dl><div><dt>Model</dt><dd id="baselineModel">—</dd></div><div><dt>Prompts</dt><dd id="baselinePromptCount">—</dd></div></dl><div class="progress-track" id="baselineProgress" hidden><i></i></div><button class="run-button" id="runBaseline" type="button">Generate baseline <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></article>
+	            <article class="run-card"><div class="run-card-header"><span class="run-icon"><svg viewBox="0 0 24 24"><path d="M5 12c2.3 0 2.3-3 4.7-3s2.3 3 4.6 3 2.3-3 4.7-3M5 17c2.3 0 2.3-3 4.7-3s2.3 3 4.6 3 2.3-3 4.7-3"/></svg></span><span class="status-badge" id="watermarkStatus">Waiting for baseline</span></div><h2 id="watermarkRunTitle">KGW responses</h2><p id="watermarkRunDescription">Runs the same prompts and decoding settings with the active KGW configuration.</p><dl><div><dt>Configuration</dt><dd id="kgwRunSummary">—</dd></div><div><dt>Prompts</dt><dd id="watermarkPromptCount">—</dd></div></dl><div class="progress-track" id="watermarkProgress" hidden><i></i></div><button class="run-button primary-run" id="runWatermarked" type="button" disabled>Generate KGW responses <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></article>
+          </section>
+          <section class="response-explorer" aria-labelledby="responseExplorerHeading"><div class="response-heading"><div><span>Paired review</span><h2 id="responseExplorerHeading">Response explorer</h2></div><div class="response-navigation"><button id="previousResponse" type="button" disabled aria-label="Previous prompt"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="responsePosition">0 of 0</span><button id="nextResponse" type="button" disabled aria-label="Next prompt"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="prompt-strip"><span>Prompt</span><p id="responsePrompt">Responses appear here as generation completes.</p></div><div class="response-pair"><article><header><span>Baseline</span><b id="baselineTokenCount">Unwatermarked</b></header><div class="response-body" id="baselineResponse"><p>Generate the shared baseline to inspect its output.</p></div></article><article><header><span>KGW</span><b id="watermarkTokenCount">Watermarked</b></header><div class="response-body" id="watermarkResponse"><p>Generate KGW responses to inspect the matched output.</p></div></article></div></section>
+          <div class="completion-card"><div><strong>Generation</strong><p></p></div><div><button class="secondary-button" id="completeExperiment" type="button">Save experiment</button><button class="primary-button" id="goToEvaluate" type="button" disabled>Continue to evaluation <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+          <p class="inline-error" data-save-error role="alert" hidden></p>
+        </section>
+
+        <section class="stage-page" id="evaluateLegacyPage" data-page="evaluate-legacy" hidden>
+          <div class="page-heading evaluation-heading"><span>Evaluate</span><h1 id="evaluationHeading" tabindex="-1">Evaluate KGW</h1><p>Test detection, resilience, false alarms, and fluency using the matched response pairs.</p><div class="evaluation-context" id="evaluationContext"></div></div>
+
+          <section class="evaluation-plan" id="evaluationPlan" aria-labelledby="evaluationPlanHeading">
+            <div class="evaluation-plan-copy"><span class="algorithm-label">Evaluation plan</span><h2 id="evaluationPlanHeading">One run, four questions</h2><p>Detection, soundness, and fluency are always measured. Choose the edit stress tests to include.</p></div>
+            <div class="attack-options" role="group" aria-label="Robustness attacks">
+              <label class="attack-option"><input type="checkbox" name="evaluationAttack" value="random_token_substitution" checked><span><strong>Token substitution</strong><small>Randomly replaces 10%, 20%, and 30% of saved output tokens.</small></span></label>
+              <label class="attack-option"><input type="checkbox" name="evaluationAttack" value="random_token_deletion" checked><span><strong>Token deletion</strong><small>Randomly removes 10%, 20%, and 30% of saved output tokens.</small></span></label>
+            </div>
+            <div class="evaluation-run-row"><span id="evaluationWorkSummary">Tests two attacks at three strengths.</span><button class="primary-button" id="runEvaluation" type="button">Run evaluation <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+            <div class="evaluation-progress" id="evaluationProgress" hidden><div><span id="evaluationProgressMessage">Preparing evaluation</span><b id="evaluationProgressCount">0%</b></div><span><i></i></span></div>
+          </section>
+
+          <div class="evaluation-results" id="evaluationResults" hidden>
+            <section class="answer-grid" aria-label="Evaluation overview">
+              <a class="answer-card" href="#detectionEvidence"><span>Detection</span><strong id="detectionAnswer">—</strong><small id="detectionDetail">—</small></a>
+              <a class="answer-card" href="#robustnessEvidence"><span>Robustness</span><strong id="robustnessAnswer">—</strong><small id="robustnessDetail">—</small></a>
+              <a class="answer-card" href="#soundnessEvidence"><span>Soundness</span><strong id="soundnessAnswer">—</strong><small id="soundnessDetail">—</small></a>
+              <a class="answer-card" href="#qualityEvidence"><span>Fluency impact</span><strong id="qualityAnswer">—</strong><small id="qualityDetail">—</small></a>
+            </section>
+
+            <section class="evidence-card threshold-lens" aria-labelledby="thresholdLensHeading">
+              <div><span class="algorithm-label">Threshold lens · preview only</span><h2 id="thresholdLensHeading">Explore the detection trade-off</h2><p>Move one threshold across all results. This preview does not change the saved KGW configuration.</p></div>
+              <div class="lens-control"><label for="thresholdPreview">Preview threshold <strong id="thresholdPreviewValue">z = 4.0</strong></label><input id="thresholdPreview" type="range" min="0" max="10" step="0.1" value="4"><div class="lens-answers"><span><b id="lensDetected">—</b> KGW detected</span><span><b id="lensRobust">—</b> attacked retained</span><span><b id="lensFalsePositive">—</b> baseline flagged</span></div></div>
+            </section>
+
+            <section class="evidence-card" id="detectionEvidence" aria-labelledby="detectionEvidenceHeading"><div class="evidence-heading"><div><span class="algorithm-label">Detection evidence</span><h2 id="detectionEvidenceHeading">Where responses sit against the threshold</h2></div><p>Each dot is one response. The line is the active preview threshold.</p></div><div class="score-plot" id="detectionPlot" role="img" aria-label="Watermarked response z-scores"></div><div class="table-scroll"><table class="evidence-table"><thead><tr><th>Response</th><th>Green / scored</th><th>Green fraction</th><th>z-score</th><th>p-value</th><th>Decision</th></tr></thead><tbody id="detectionTable"></tbody></table></div></section>
+
+            <section class="evidence-card" id="robustnessEvidence" aria-labelledby="robustnessEvidenceHeading"><div class="evidence-heading"><div><span class="algorithm-label">Robustness evidence</span><h2 id="robustnessEvidenceHeading">Stress-test ladder</h2></div><p>Select a cell to inspect how an edit changed one response.</p></div><div class="table-scroll"><table class="robustness-table"><thead><tr><th>Attack</th><th>10%</th><th>20%</th><th>30%</th></tr></thead><tbody id="robustnessTable"></tbody></table></div><div class="attack-inspector" id="attackInspector"><p>Select an attack condition to inspect its evidence.</p></div></section>
+
+            <section class="evidence-card" id="soundnessEvidence" aria-labelledby="soundnessEvidenceHeading"><div class="evidence-heading"><div><span class="algorithm-label">Soundness evidence</span><h2 id="soundnessEvidenceHeading">False alarms on baseline responses</h2></div><p id="soundnessCaution">Observed on this experiment; small samples do not estimate population false-positive rates.</p></div><div class="score-plot" id="soundnessPlot" role="img" aria-label="Baseline response z-scores"></div><div class="table-scroll"><table class="evidence-table"><thead><tr><th>Response</th><th>Green / scored</th><th>Green fraction</th><th>z-score</th><th>p-value</th><th>Decision</th></tr></thead><tbody id="soundnessTable"></tbody></table></div></section>
+
+            <section class="evidence-card" id="qualityEvidence" aria-labelledby="qualityEvidenceHeading"><div class="evidence-heading"><div><span class="algorithm-label">Quality evidence</span><h2 id="qualityEvidenceHeading">Base-model perplexity proxy</h2></div><p>Lower perplexity means the base model finds the text more probable; it is not a complete quality judgment.</p></div><div class="quality-summary"><div><span>Baseline</span><strong id="baselinePpl">—</strong></div><div><span>KGW</span><strong id="watermarkPpl">—</strong></div><div><span>Relative change</span><strong id="pplChange">—</strong></div><div><span>Distinct-2 change</span><strong id="diversityChange">—</strong></div></div><div class="paired-quality" id="qualityPairs"></div></section>
+
+            <div class="evaluation-footer"><button class="primary-button" id="finishExperiment" type="button">Finish experiment <svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></button></div>
+          </div>
+        </section>
+
+        <section class="stage-page" id="evaluatePage" data-page="evaluate" hidden>
+          <header class="evaluation-workspace-heading"><div><h1 id="evaluationNotebookHeading" tabindex="-1">Evaluate responses</h1></div><div class="evaluation-context" id="notebookContext"></div></header>
+          <section class="scheme-workspace compact evaluation-watermarks" data-workspace-stage="evaluate" aria-label="Choose a watermark to evaluate">
+            <div class="scheme-workspace-heading"><strong>Active watermark</strong><small data-compare-readiness></small></div>
+            <div class="scheme-workspace-list segmented-control" data-scheme-workspace-list role="group" aria-label="Active watermark"></div>
+            <button class="secondary-button" data-add-watermark type="button">Add watermark</button>
+          </section>
+          <nav class="segmented-control evaluation-property-tabs" aria-label="Evaluation tests">
+            <button type="button" data-evaluation-property="completeness">Completeness<span class="test-state" aria-hidden="true"></span></button>
+            <button type="button" data-evaluation-property="soundness">Soundness<span class="test-state" aria-hidden="true"></span></button>
+            <button type="button" data-evaluation-property="quality">Quality<span class="test-state" aria-hidden="true"></span></button>
+            <button type="button" data-evaluation-property="robustness">Robustness<span class="test-state" aria-hidden="true"></span></button>
+            <button type="button" data-evaluation-property="sandbox">Test bench</button>
+          </nav>
+          <section class="evaluation-chapter" id="evaluationChapter" aria-labelledby="evaluationChapterHeading">
+            <header class="chapter-heading compact-chapter-heading"><div><h2 id="evaluationChapterHeading">Watermark detection</h2><p id="evaluationChapterQuestion">How often is KGW detected in watermarked responses?</p></div><span class="status-badge" id="evaluationPropertyStatus">Not run</span></header>
+            <section class="attack-picker" id="notebookRobustnessOptions" aria-labelledby="attackPickerHeading" hidden>
+              <div class="attack-picker-heading"><div><h3 id="attackPickerHeading">Attack suite</h3><p>Select any tests to run at 10%, 20%, and 30% strength.</p></div><span id="notebookAttackCount">2 selected</span></div>
+              <ul class="attack-list" role="group" aria-label="Robustness attacks">
+                <li><label><input type="checkbox" name="notebookAttack" value="random_token_substitution" checked><span><strong>Token substitution</strong><small>Replace a random sample of tokens.</small></span></label></li>
+                <li><label><input type="checkbox" name="notebookAttack" value="random_token_deletion" checked><span><strong>Token deletion</strong><small>Remove a random sample of tokens.</small></span></label></li>
+                <li><label><input type="checkbox" name="notebookAttack" value="random_synonym_substitution" checked><span><strong>Synonym substitution</strong><small>Replace random eligible English words with WordNet synonyms. Rates count words, not tokens; meaning may change.</small></span></label></li>
+              </ul>
+            </section>
+            <div class="chapter-action-bar"><span class="sample-chip" id="evaluationSampleCount"></span><span class="chapter-work-summary" id="notebookWorkSummary"></span><button class="primary-button" id="runPropertyEvaluation" type="button">Run completeness <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+            <p id="evaluationError" class="inline-error" role="alert" hidden></p>
+            <details class="method-note"><summary>Method</summary><p id="evaluationChapterMethod"></p></details>
+            <div class="evaluation-progress" id="notebookProgress" hidden><div><span id="notebookProgressMessage">Preparing test</span><b id="notebookProgressCount">0%</b></div><span><i></i></span><small>You can leave this page; completed evidence is saved.</small></div>
+            <div class="chapter-results" id="notebookResults" hidden>
+              <div class="finding-strip"><strong id="notebookFinding">—</strong></div>
+              <div class="metric-grid" id="notebookMetrics"></div>
+              <section class="quality-comparison" id="notebookQualityComparison" hidden aria-labelledby="qualityComparisonHeading">
+                <div class="quality-comparison-heading"><div><h3 id="qualityComparisonHeading">Baseline versus watermarked text</h3></div></div>
+                <div class="quality-compare-row"><div><strong>Perplexity</strong><small>Lower is better</small></div><b id="qualityPerplexityBaseline">&mdash;</b><span aria-hidden="true">&rarr;</span><b id="qualityPerplexityWatermarked">&mdash;</b><em id="qualityPerplexityDelta">&mdash;</em></div>
+                <div class="quality-compare-row"><div><strong>Distinct-2</strong><small>Lexical variety</small></div><b id="qualityDistinctBaseline">&mdash;</b><span aria-hidden="true">&rarr;</span><b id="qualityDistinctWatermarked">&mdash;</b><em id="qualityDistinctDelta">&mdash;</em></div>
+                <div class="paired-outcomes"><div><strong>Prompt-level perplexity</strong><small>How many response pairs improved, stayed similar, or declined.</small></div><div class="paired-outcome-bar" id="qualityPairOutcomeBar" role="img" aria-label="Prompt-level quality outcomes"><i class="improved" id="qualityPairBarImproved"></i><i class="similar" id="qualityPairBarSimilar"></i><i class="declined" id="qualityPairBarDeclined"></i></div><div class="paired-outcome-legend"><span><i class="improved"></i><b id="qualityPairImproved">0</b> improved</span><span><i class="similar"></i><b id="qualityPairSimilar">0</b> similar</span><span><i class="declined"></i><b id="qualityPairDeclined">0</b> declined</span></div></div>
+              </section>
+              <section class="distribution-card" id="notebookDistribution"><div class="evidence-heading"><div><span class="algorithm-label">All responses</span><h3 id="notebookDistributionHeading">Score distribution</h3></div><p id="notebookDistributionDescription"></p></div><div class="histogram" id="notebookHistogram" role="img"></div><div class="distribution-guide" id="notebookDistributionGuide"><span>Weaker watermark evidence</span><span><i></i>Detection threshold</span><span>Stronger watermark evidence</span></div></section>
+              <section class="robustness-matrix-section" id="notebookRobustnessMatrix" hidden><div class="evidence-heading"><div><span class="algorithm-label">Attack results</span><h3>Detection retained after edits</h3></div><p>Select a result to inspect changed tokens and its detector decision.</p></div><div class="table-scroll"><table class="robustness-table"><thead><tr><th>Attack</th><th>10%</th><th>20%</th><th>30%</th></tr></thead><tbody id="notebookRobustnessTable"></tbody></table></div></section>
+              <details class="threshold-lab" id="notebookThresholdLab" hidden><summary>Explore the detection threshold</summary><div class="lens-control"><label for="notebookThreshold">Preview threshold <strong id="notebookThresholdValue">z = 4.0</strong></label><div class="range-labels"><span>0</span><span>10</span></div><input id="notebookThreshold" type="range" min="0" max="10" step="0.1" value="4"><div class="lens-answers"><span><b id="notebookLensDetected">—</b> KGW detected</span><span><b id="notebookLensFalsePositive">—</b> baseline flagged</span></div><small>Preview only; the saved KGW configuration is unchanged.</small></div></details>
+              <section class="evidence-queue"><div class="evidence-heading"><div><span class="algorithm-label">Response evidence</span><h3 id="notebookEvidenceHeading">Responses needing attention</h3></div><label class="compact-select" for="notebookEvidenceFilter">Show<select id="notebookEvidenceFilter"><option value="all">All responses</option><option value="missed">Missed detections</option><option value="detected">Detected</option><option value="flagged">Flagged baselines</option></select></label></div><div class="table-scroll"><table class="evidence-table"><thead id="notebookEvidenceHead"></thead><tbody id="notebookEvidenceBody"></tbody></table></div><div class="pagination"><span id="notebookEvidencePosition">0–0 of 0</span><div><button class="secondary-button" id="previousEvidencePage" type="button">Previous</button><button class="secondary-button" id="nextEvidencePage" type="button">Next</button></div></div><div class="token-diff-legend" id="notebookDiffLegend" hidden><span><i class="substituted"></i>Substituted</span><span><i class="deleted"></i>Deleted</span><span><i class="unchanged"></i>Unchanged</span></div><div class="evidence-detail" id="notebookEvidenceDetail" hidden></div></section>
+            </div>
+            <footer class="chapter-footer"><div><button class="secondary-button" id="previousEvaluationProperty" type="button">Previous test</button><button class="secondary-button" id="nextEvaluationProperty" type="button">Next test <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></footer>
+          </section>
+          <section class="evaluation-sandbox" id="evaluationSandbox" hidden aria-labelledby="sandboxHeading">
+            <header><div><h2 id="sandboxHeading">Custom text</h2></div><p>These tests do not change saved evaluation results.</p></header>
+            <div class="sandbox-grid">
+              <article class="sandbox-panel"><div class="sandbox-panel-heading"><span>01</span><div><h3>Generate a matched pair</h3><p>Uses this experiment's model, decoding, and watermark settings.</p></div></div><label for="sandboxPrompt">Prompt<textarea id="sandboxPrompt" maxlength="4000" rows="5" placeholder="Enter a prompt to continue…"></textarea><small><span id="sandboxPromptCount">0</span> / 4,000 characters</small></label><button class="primary-button" id="runSandboxGeneration" type="button">Generate pair</button><div class="sandbox-output-pair" id="sandboxGenerationResult" hidden><article><span>Baseline</span><p id="sandboxBaselineText"></p></article><article><span>Watermarked</span><p id="sandboxWatermarkedText"></p><button class="text-button" id="useWatermarkedInDetector" type="button">Send to detector</button></article></div></article>
+              <article class="sandbox-panel">
+                <div class="sandbox-panel-heading"><span>02</span><div><h3>Inspect any text</h3><p>Paste generated, edited, or outside text and run the active detector.</p></div></div>
+                <label for="sandboxDetectorSource">Start with<select id="sandboxDetectorSource" aria-describedby="sandboxSourceHint"><option value="custom">Custom text</option><option value="baseline">Generated baseline</option><option value="watermarked">Generated watermarked text</option></select><small id="sandboxSourceHint">Generate a pair to load its responses here.</small></label>
+                <label for="sandboxDetectorPrompt">Original prompt (optional)<textarea id="sandboxDetectorPrompt" maxlength="4000" rows="2" placeholder="Leave blank for standalone text"></textarea><small>For continuation text, use its original prompt. Up to 4,000 characters.</small></label>
+                <label for="sandboxDetectorInput">Text to inspect<textarea id="sandboxDetectorInput" maxlength="20000" rows="9" placeholder="Paste text here…"></textarea><small><span id="sandboxDetectorCount">0</span> / 20,000 characters</small></label>
+                <button class="primary-button" id="runSandboxDetector" type="button">Run detector</button>
+                <div class="sandbox-detector-result" id="sandboxDetectorResult" aria-live="polite" hidden><div><span>Decision</span><strong id="sandboxDetectorDecision">&mdash;</strong></div><div><span>Score</span><strong id="sandboxDetectorScore">&mdash;</strong></div><p id="sandboxDetectorSummary"></p><div class="detector-token-view" id="sandboxDetectorTokens"></div></div>
+              </article>
+            </div>
+            <p id="sandboxError" class="inline-error" role="alert" hidden></p>
+          </section>
+          <footer class="evaluation-flow-footer">
+            <p id="evaluationContinueHint" aria-live="polite"></p>
+            <div><button class="secondary-button" id="evaluationSaveExperiment" type="button">Save experiment</button><button class="secondary-button" id="evaluationAddWatermark" data-add-watermark type="button" hidden>Add another watermark</button><button class="primary-button" id="continueToComparison" type="button">Continue to comparison <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          </footer>
+          <p class="inline-error" data-save-error role="alert" hidden></p>
+        </section>
+        <section class="stage-page" id="comparePage" data-page="compare" hidden>
+          <div class="page-heading"><h1>Compare watermarks</h1></div>
+          <section class="compare-selection" aria-labelledby="compareSelectionHeading"><div class="compare-section-heading"><div><h2 id="compareSelectionHeading">Schemes</h2><p id="comparisonContext"></p></div><button class="secondary-button" data-add-watermark type="button">Add watermark</button></div><div id="compareSchemeChoices" class="compare-choices"></div><div class="compare-selection-footer"><span id="compareSelectionHint" aria-live="polite">Select at least two different schemes.</span><button class="primary-button" id="buildComparison" type="button" disabled>Show results</button></div></section>
+          <p class="compare-message" id="comparisonMessage" role="status" hidden></p>
+          <section id="comparisonResults" hidden>
+            <section class="comparison-overview" aria-labelledby="comparisonOverviewHeading">
+              <div class="compare-section-heading"><div><h2 id="comparisonOverviewHeading">Overview</h2></div></div>
+              <p class="comparison-scroll-hint">Scroll sideways to see every scheme →</p>
+              <div class="table-scroll"><table class="comparison-table overview-table"><thead id="comparisonOverviewHead"></thead><tbody id="comparisonOverviewBody"></tbody></table></div>
+              <p id="comparisonOverviewNote" class="comparison-note"></p>
+            </section>
+            <nav class="compare-properties" aria-label="Comparison property"><button data-compare-property="completeness" class="active" type="button">Completeness</button><button data-compare-property="soundness" type="button">Soundness</button><button data-compare-property="quality" type="button">Quality</button><button data-compare-property="robustness" type="button">Robustness</button></nav>
+            <section class="comparison-evidence"><div class="compare-section-heading"><div><h2 id="comparisonPropertyTitle"></h2><p id="comparisonPropertyDescription"></p></div></div><p class="comparison-scroll-hint">Scroll sideways to see every scheme →</p><div class="table-scroll"><table class="comparison-table"><thead id="comparisonTableHead"></thead><tbody id="comparisonTableBody"></tbody></table></div><p id="comparisonMetricNote" class="comparison-note"></p></section>
+            <details class="comparison-cautions"><summary>Notes</summary><ul id="comparisonCautions"></ul></details>
+          </section>
+          <div class="compare-footer"><button class="secondary-button" id="compareFinishExperiment" type="button">Save experiment</button></div>
+          <p class="inline-error" data-save-error role="alert" hidden></p>
+        </section>
+      </main>
+    </div>
+    <dialog class="confirm-dialog" id="deleteExperimentDialog" aria-labelledby="deleteDialogHeading">
+      <form method="dialog"><span class="danger-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16m-10 4v6m4-6v6M9 7l1-3h4l1 3m3 0-1 14H7L6 7"/></svg></span><h2 id="deleteDialogHeading">Delete experiment?</h2><p><strong id="deleteExperimentName"></strong> and all of its responses and evaluation results will be permanently deleted.</p><div><button class="secondary-button" id="cancelDeleteExperiment" value="cancel" type="submit">Cancel</button><button class="danger-button" id="confirmDeleteExperiment" value="default" type="button">Delete experiment</button></div></form>
+    </dialog>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script src="app.js?v=wise-compare-completion-18"></script>
+  </body>
+</html>

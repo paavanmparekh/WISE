@@ -1,0 +1,7 @@
+# Runtime versions used by the validated Python 3.10 environment.
+# Model weights and NLTK datasets are downloaded separately; see README.md.
+torch==2.10.0
+transformers==5.3.0
+numpy==1.26.4
+safetensors==0.7.0
+-r requirements-semstamp.txt

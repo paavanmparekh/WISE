@@ -1,0 +1,37 @@
+# Python environments and generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Credentials and private local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Experiments, plaintext watermark keys, model assets, and dataset caches
+/wise-app/data/
+/wise-app/.qa-deps/
+/wise-app/qa-artifacts/
+*.log
+server.err
+*.pending
+
+# Course documents and development-only material (kept locally)
+/.presentation-build/
+/report/
+/development.md
+*.pptx
+*.pdf
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
