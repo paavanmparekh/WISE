@@ -37,20 +37,44 @@ Choose example, C4, or custom prompts, configure your schemes, then generate the
 
 ```text
 WISE/
+├── README.md                  # Installation, workflow, and project guide
 ├── requirements.txt           # Runtime dependencies
+├── requirements-semstamp.txt  # NLTK dependency for semantic and lexical tools
 ├── wise-app/
-│   ├── index.html             # Pages and forms
-│   ├── app.js                 # Browser state, API calls, and results
-│   ├── styles.css             # Layout and components
-│   ├── theme.css              # Colors and typography
-│   ├── server.py              # API, background jobs, and persistence
-│   ├── test_server.py         # Server tests
-│   ├── qa_*.py                # Optional live and browser checks
-│   └── data/                  # Local experiments, results, and caches
-├── watermark_schemes/         # KGW, SynthID-Text, and SemStamp
-├── evaluation/                # Metrics, text edits, and comparison
-├── docs/images/               # README screenshot
-└── usability-review.md       # Heuristic review and proposed study
+│   ├── index.html             # Pages, forms, and navigation
+│   ├── app.js                 # Browser state, API calls, and result views
+│   ├── styles.css             # Layout and responsive components
+│   ├── theme.css              # Colors, typography, and visual styling
+│   ├── server.py              # HTTP API, job queue, generation, and persistence
+│   ├── test_server.py         # Server and workflow unit tests
+│   ├── qa_*.py                # Optional live pipeline and browser checks
+│   └── data/                  # Created locally and excluded from Git
+│       ├── experiments/       # Saved configurations and generated responses
+│       ├── evaluation_artifacts/ # Detailed evaluation results
+│       ├── prompt_sets/       # Cached C4 prompts
+│       ├── semantic_assets/   # SemStamp encoder and sentence-splitting resources
+│       └── evaluation_assets/ # Synonym-substitution resources
+├── watermark_schemes/
+│   ├── README.md              # Scheme implementation notes and limitations
+│   ├── kgw.py                 # KGW generation processor and detector
+│   ├── synthid_text.py        # Transformers SynthID-Text adapter and detector
+│   ├── semstamp.py            # Sentence-level rejection sampling and detector
+│   ├── semantic_encoder.py    # Inference with the pinned SemStamp encoder
+│   ├── prepare_semstamp.py    # Downloads SemStamp resources
+│   └── test_*.py              # Scheme unit tests
+├── evaluation/
+│   ├── README.md              # Attack definitions and evaluation notes
+│   ├── engine.py              # Completeness, soundness, quality, and robustness
+│   ├── comparison.py          # Aligns results across schemes in one experiment
+│   ├── attacks.py             # Random token substitution and deletion
+│   ├── synonyms.py            # English synonym substitution
+│   ├── quality.py             # Conditional perplexity and lexical diversity
+│   ├── prepare_attacks.py     # Downloads synonym-substitution resources
+│   └── test_*.py              # Evaluation unit tests
+├── docs/
+│   └── images/
+│       └── wise-comparison.png # Example comparison screen
+└── usability-review.md        # Nielsen heuristic review and proposed user study
 ```
 
 See the [scheme notes](watermark_schemes/README.md) and [evaluation notes](evaluation/README.md) for implementation details and limitations. WISE runs local models and stores watermark keys in plaintext, so use demonstration keys.
